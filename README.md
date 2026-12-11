@@ -6,9 +6,10 @@
 
 ## 开始使用
 
-1. 手机打开开发者选项里的「USB 调试」。小米手机还要打开「USB 调试（安全设置）」和「USB 安装」。
-2. 插上数据线，双击 `小灵通.exe`。
-3. 需要 adb。没有的话运行 `winget install Google.PlatformTools`，或把 `adb.exe` 放到同一个文件夹。
+1. 从 [Releases](https://github.com/Mumumumuyi/xiaolingtong/releases/latest) 下载 zip 并解压。
+2. 手机打开开发者选项里的「USB 调试」。小米手机还要打开「USB 调试（安全设置）」和「USB 安装」。
+3. 插上数据线，双击 `小灵通.exe`。
+4. 需要 adb。没有的话运行 `winget install Google.PlatformTools`，或把 `adb.exe` 放到同一个文件夹。
 
 窗口里：鼠标左键点和拖，右键返回，中键回主页，滚轮滚动，按住 Ctrl 拖动是双指缩放，直接打字（含中文）输入，拖 APK 进来安装，拖其它文件存到手机。
 
