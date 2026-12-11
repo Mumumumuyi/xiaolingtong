@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小灵通</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="手机画面">
+  <div id="screen" hidden>
+    <canvas id="video"></canvas>
+    <canvas id="trace"></canvas>
+    <textarea id="keys" aria-label="键盘输入" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
+  </div>
+  <section id="empty">
+    <svg class="phone" aria-hidden="true"><use href="icons.svg#smartphone"/></svg>
+    <h1 id="empty-title">正在连接</h1>
+    <p id="empty-text"></p>
+    <button id="empty-action" class="primary" hidden></button>
+  </section>
+  <div id="notice" role="status" hidden>
+    <svg aria-hidden="true"><use href="icons.svg#hand"/></svg>
+    <span id="notice-text"></span>
+    <button id="notice-action" class="primary"></button>
+  </div>
+  <div id="drop" hidden>
+    <svg aria-hidden="true"><use href="icons.svg#upload"/></svg>
+    <h2>松手发送到手机</h2>
+    <p>APK 会直接安装 其它文件存到手机的下载文件夹</p>
+  </div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+</main>
+
+<nav id="bar" aria-label="工具栏">
+  <div class="group" id="bar-top"></div>
+  <div class="group" id="bar-panels"></div>
+  <div class="group" id="bar-nav"></div>
+</nav>
+
+<aside id="drawer" aria-label="侧栏" hidden>
+  <header>
+    <h2 id="drawer-title"></h2>
+    <button class="icon" id="drawer-close" aria-label="收起侧栏"><svg><use href="icons.svg#x"/></svg></button>
+  </header>
+
+  <section data-panel="activity">
+    <div class="row">
+      <div class="grow">
+        <strong id="control-title">agent 可以操作</strong>
+        <small id="control-text">接管后 agent 会暂停 直到你交还</small>
+      </div>
+      <button id="control"></button>
+    </div>
+    <ol id="history"></ol>
+    <div class="hint" id="agent-hint">
+      <p>让 agent 运行下面的命令 就能学会使用这台手机</p>
+      <code id="skill-cmd">xlt skill install</code>
+    </div>
+  </section>
+
+  <section data-panel="apps">
+    <label class="field"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input id="app-find" type="search" placeholder="搜索应用"></label>
+    <ul id="apps"></ul>
+  </section>
+
+  <section data-panel="logs">
+    <div class="row">
+      <label class="field grow"><svg aria-hidden="true"><use href="icons.svg#search"/></svg><input id="log-find" type="search" placeholder="筛选文字"></label>
+      <select id="log-level" aria-label="日志级别">
+        <option value="V">全部</option><option value="I">信息</option><option value="W">警告</option><option value="E">错误</option>
+      </select>
+      <button class="icon" id="log-pause" aria-label="暂停日志"><svg><use href="icons.svg#pause"/></svg></button>
+      <button class="icon" id="log-clear" aria-label="清空"><svg><use href="icons.svg#eraser"/></svg></button>
+    </div>
+    <label class="check"><input type="checkbox" id="log-app" checked> 只看前台应用</label>
+    <div id="log" tabindex="0"></div>
+  </section>
+
+  <section data-panel="link">
+    <ul id="devices"></ul>
+    <h3>局域网连接</h3>
+    <div class="actions">
+      <button id="go-wifi"><svg aria-hidden="true"><use href="icons.svg#wifi"/></svg>把当前手机切到 Wi-Fi</button>
+      <button id="go-qr"><svg aria-hidden="true"><use href="icons.svg#qr-code"/></svg>扫码配对新手机</button>
+    </div>
+    <figure id="qr" hidden>
+      <img alt="配对二维码">
+      <figcaption>手机上打开 开发者选项 无线调试 使用二维码配对设备</figcaption>
+    </figure>
+    <form id="pair">
+      <label>配对地址<input name="address" placeholder="192.168.1.7:37123" required></label>
+      <label>配对码<input name="code" placeholder="6 位数字" inputmode="numeric" required></label>
+      <button>配对</button>
+    </form>
+    <form id="connect">
+      <label>IP 地址<input name="address" placeholder="192.168.1.7" required></label>
+      <button>连接</button>
+    </form>
+    <h3>这台手机</h3>
+    <label class="switch"><span><strong>放开危险操作</strong><small>仅限测试机 agent 卸载应用和清数据时不再询问</small></span><input type="checkbox" id="trust" role="switch"></label>
+    <h3>画面</h3>
+    <div class="segments" id="quality" role="radiogroup" aria-label="画质"></div>
+    <label class="switch"><span><strong>窗口置顶</strong></span><input type="checkbox" id="top" role="switch"></label>
+  </section>
+</aside>
+<div id="tip" role="tooltip" hidden></div>
+<script src="app.js"></script>
+</body>
+</html>
